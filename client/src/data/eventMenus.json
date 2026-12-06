@@ -1,5 +1,5 @@
 {
-  "asOf": "September 2026",
+  "asOf": "December 2026",
   "pdf": {
     "href": "/andiamo-event-menus.pdf",
     "published": true,
@@ -17,7 +17,6 @@
       "mainsSummary": [
         "Salmon piccata",
         "Chicken parmesan",
-        "Pork chop",
         "Spaghetti & meatballs",
         "Rigatoni alle verdure (vegetarian)"
       ],
@@ -59,10 +58,6 @@
             {
               "name": "Chicken Parmesan",
               "desc": "Breaded free-range chicken breast topped with marinara sauce and fresh mozzarella cheese"
-            },
-            {
-              "name": "Pork Chop",
-              "desc": "Grilled bone-in pork chop with a mushroom cream reduction"
             }
           ]
         },
@@ -191,7 +186,7 @@
         "Halibut piccata",
         "Rack of lamb",
         "Chicken saltimbocca",
-        "Wild mushroom & truffle risotto (vegetarian)"
+        "Wild mushroom agnolotti (vegetarian)"
       ],
       "alsoServed": "Burrata and crab cakes for the table, a choice of salad, a choice of dessert",
       "winePairing": true,
@@ -258,11 +253,10 @@
               ]
             },
             {
-              "name": "Wild Mushroom & Truffle Risotto",
-              "desc": "Creamy aged Carnaroli rice infused with black truffle and slow-roasted wild mushrooms, finished with Parmigiano-Reggiano and white truffle oil",
+              "name": "Wild Mushroom Agnolotti",
+              "desc": "Hand-folded wild mushroom agnolotti in a black truffle cream reduction",
               "diet": [
-                "vegetarian",
-                "gluten-free"
+                "vegetarian"
               ]
             }
           ]
@@ -295,13 +289,13 @@
         "Rack of lamb",
         "Filet mignon",
         "Gamberi al limone",
-        "Osso buco alla Milanese",
+        "Braised short ribs",
         "Roasted cauliflower steak (vegan)"
       ],
       "alsoServed": "Champagne toast, oysters Rockefeller for the table, a citrus and fennel salad, lobster ravioli or truffle risotto, a choice of dessert, and an espresso bar after dinner",
       "winePairing": true,
       "calcLabel": "$120 Premier",
-      "calcDesc": "Champagne, oysters, lobster, osso buco",
+      "calcDesc": "Champagne, oysters, lobster, short ribs",
       "courses": [
         {
           "label": "Welcome toast",
@@ -391,8 +385,8 @@
               ]
             },
             {
-              "name": "Osso Buco alla Milanese",
-              "desc": "Slow-braised veal shank with saffron risotto and gremolata"
+              "name": "Braised Short Ribs",
+              "desc": "Slow-braised beef short ribs in a red wine reduction"
             },
             {
               "name": "Roasted Cauliflower Steak",
