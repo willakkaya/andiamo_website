@@ -17,7 +17,7 @@
       "mainsSummary": [
         "Salmon piccata",
         "Chicken parmesan",
-        "Spaghetti & meatballs",
+        "Spaghetti bolognese",
         "Rigatoni alle verdure (vegetarian)"
       ],
       "alsoServed": "Seasonal house salad to start, chocolate mousse to finish",
@@ -41,8 +41,8 @@
           "isMain": true,
           "dishes": [
             {
-              "name": "Spaghetti & Meatballs",
-              "desc": "Spaghetti pasta with marinara and homemade meatballs"
+              "name": "Spaghetti Bolognese",
+              "desc": "Spaghetti with our homemade all-beef meat sauce"
             },
             {
               "name": "Salmon Piccata",
@@ -85,7 +85,7 @@
         "Salmon piccata",
         "Gamberi al limone",
         "Chicken marsala",
-        "Spaghetti & meatballs",
+        "Spaghetti bolognese",
         "Rigatoni alle verdure (vegetarian)"
       ],
       "alsoServed": "Tomato bruschetta, seasonal house salad, a choice of dessert",
@@ -126,8 +126,8 @@
               ]
             },
             {
-              "name": "Spaghetti & Meatballs",
-              "desc": "Spaghetti pasta with marinara and homemade meatballs"
+              "name": "Spaghetti Bolognese",
+              "desc": "Spaghetti with our homemade all-beef meat sauce"
             },
             {
               "name": "Salmon Piccata",
