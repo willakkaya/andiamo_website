@@ -20,7 +20,7 @@
         "Spaghetti & meatballs",
         "Rigatoni alle verdure (vegetarian)"
       ],
-      "alsoServed": "Verde mista salad to start, chocolate mousse to finish",
+      "alsoServed": "Seasonal house salad to start, chocolate mousse to finish",
       "winePairing": true,
       "calcLabel": "$35 Lunch",
       "calcDesc": "Salad, entrée choice, dessert",
@@ -30,8 +30,8 @@
           "rule": "all",
           "dishes": [
             {
-              "name": "Verde Mista",
-              "desc": "Organic spring greens and shaved heirloom carrots, tossed in a house-made balsamic vinaigrette"
+              "name": "Seasonal House Salad",
+              "desc": "The chef's daily selection of seasonal greens, with a citrus vinaigrette. Please let your server know of any dietary restrictions."
             }
           ]
         },
@@ -88,7 +88,7 @@
         "Spaghetti & meatballs",
         "Rigatoni alle verdure (vegetarian)"
       ],
-      "alsoServed": "Tomato bruschetta, a choice of salad, a choice of dessert",
+      "alsoServed": "Tomato bruschetta, seasonal house salad, a choice of dessert",
       "winePairing": true,
       "calcLabel": "$65 Dinner",
       "calcDesc": "Bruschetta, salad, entrée, dessert",
@@ -105,15 +105,11 @@
         },
         {
           "label": "Salad",
-          "rule": "choose-one",
+          "rule": "all",
           "dishes": [
             {
-              "name": "Verde Mista",
-              "desc": "Organic spring greens and shaved heirloom carrots, tossed in a house-made balsamic vinaigrette"
-            },
-            {
-              "name": "Caesar Salad",
-              "desc": "Organic romaine lettuce, house-made Caesar dressing, croutons and shaved Parmigiano-Reggiano"
+              "name": "Seasonal House Salad",
+              "desc": "The chef's daily selection of seasonal greens, with a citrus vinaigrette. Please let your server know of any dietary restrictions."
             }
           ]
         },
@@ -188,7 +184,7 @@
         "Chicken saltimbocca",
         "Wild mushroom agnolotti (vegetarian)"
       ],
-      "alsoServed": "Burrata and crab cakes for the table, a choice of salad, a choice of dessert",
+      "alsoServed": "Burrata and crab cakes for the table, seasonal house salad, a choice of dessert",
       "winePairing": true,
       "calcLabel": "$80 Dinner",
       "calcDesc": "Burrata, crab cakes, filet mignon & more",
@@ -209,15 +205,11 @@
         },
         {
           "label": "Salad",
-          "rule": "choose-one",
+          "rule": "all",
           "dishes": [
             {
-              "name": "Verde Mista",
-              "desc": "Organic spring greens and shaved heirloom carrots, tossed in a house-made balsamic vinaigrette"
-            },
-            {
-              "name": "Caesar Salad",
-              "desc": "Organic romaine lettuce, house-made Caesar dressing, croutons and shaved Parmigiano-Reggiano"
+              "name": "Seasonal House Salad",
+              "desc": "The chef's daily selection of seasonal greens, with a citrus vinaigrette. Please let your server know of any dietary restrictions."
             }
           ]
         },
