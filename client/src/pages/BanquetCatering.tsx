@@ -203,7 +203,7 @@ function EventsView() {
               <p className="font-accent text-charcoal/70 text-base mt-6">
                 Ordering trays for the office instead?{" "}
                 <Link href={CATERING_HREF} className={`link-line text-charcoal ${FOCUS}`}>
-                  Catering delivery is separate, through ezCater.
+                  Catering trays are ordered separately, direct from us.
                 </Link>
               </p>
             </div>

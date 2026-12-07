@@ -313,12 +313,12 @@ export default function Contact() {
               custom={0}
               className="lg:col-span-3"
             >
-              <div className="aspect-square lg:aspect-auto lg:h-full min-h-[450px] overflow-hidden border border-charcoal/5">
+              <div className="h-[380px] lg:h-full lg:min-h-[450px] overflow-hidden border border-charcoal/5">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3158.5!2d-122.4125!3d37.6547!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808f79e5a5b3c3c3%3A0x1234567890abcdef!2s301%20Linden%20Ave%2C%20South%20San%20Francisco%2C%20CA%2094080!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
                   width="100%"
                   height="100%"
-                  style={{ border: 0, minHeight: "450px" }}
+                  style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -370,10 +370,15 @@ export default function Contact() {
                 { day: "Saturday", hours: "4:00 PM \u2013 9:00 PM" },
                 { day: "Sunday", hours: "4:00 PM \u2013 9:00 PM" },
               ].map((item) => (
-                <div key={item.day} className="flex justify-between items-center py-4 border-b border-cream/8">
+                <div key={item.day} className="flex justify-between items-center gap-4 py-4 border-b border-cream/8">
                   <span className="font-accent text-cream/60 text-base tracking-wide">{item.day}</span>
-                  <span className={`font-accent text-base ${item.hours === "Closed" ? "text-cream/60 italic" : "text-cream/60"}`}>
-                    {item.hours}
+                  <span className={`font-accent text-base text-right ${item.hours === "Closed" ? "text-cream/60 italic" : "text-cream/60"}`}>
+                    {item.hours.split(", ").map((part, i, all) => (
+                      <span key={part} className="block sm:inline whitespace-nowrap">
+                        {part}
+                        {i < all.length - 1 && <span className="hidden sm:inline">, </span>}
+                      </span>
+                    ))}
                   </span>
                 </div>
               ))}

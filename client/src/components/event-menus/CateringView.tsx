@@ -9,6 +9,8 @@ import InquiryFormMeta from "@/components/InquiryFormMeta";
 import { CATERING_INQUIRY_SENT, CATERING_INQUIRY_TOOL, replyToAgent } from "@/lib/agentTools";
 import { EVENT_MENUS_PATH, SECTION_IDS } from "@/data/eventMenus";
 import ViewSwitch from "./ViewSwitch";
+import TextLink from "@/components/TextLink";
+import { useToday } from "@/hooks/useToday";
 
 /* ── Catering Menu ──
    Half tray serves ~10 · Full tray serves ~20 */
@@ -97,6 +99,7 @@ function CateringOrderForm() {
     }
   };
 
+  const today = useToday();
   const field =
     "w-full bg-white/70 border border-charcoal/15 focus:border-gold/60 outline-none px-4 py-3 font-accent text-charcoal text-base tracking-wide placeholder:text-charcoal/60 transition-colors duration-300";
 
@@ -120,10 +123,10 @@ function CateringOrderForm() {
         <input required name="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-label="Your name" placeholder="Your name *" className={field} />
         <input required type="tel" name="phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} aria-label="Phone" placeholder="Phone *" className={field} />
         <input type="email" name="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} aria-label="Email (optional)" placeholder="Email (optional)" className={field} />
-        <input required type="date" name="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} aria-label="Delivery date" className={field} />
+        <input required type="date" min={today} name="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} aria-label="Delivery date" className={field} />
       </div>
       <div className="mt-4">
-        <input required name="headcount" value={form.headcount} onChange={(e) => setForm({ ...form, headcount: e.target.value })} aria-label="How many people" placeholder="How many people? *" className={field} />
+        <input required inputMode="numeric" name="headcount" value={form.headcount} onChange={(e) => setForm({ ...form, headcount: e.target.value })} aria-label="How many people" placeholder="How many people? *" className={field} />
       </div>
       <div className="mt-4">
         <textarea rows={3} name="notes" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} aria-label="Anything else Tray preferences, dietary needs, delivery address" placeholder="Anything else? Tray preferences, dietary needs, delivery address…" className={field} />
@@ -162,6 +165,22 @@ export default function CateringView() {
             </p>
             <p className="font-accent text-charcoal/70 text-base mt-2">
               Half tray serves ~10 &middot; Full tray serves ~20 &middot; House bread and delivery included
+            </p>
+            <p className="font-accent text-charcoal text-base md:text-lg mt-6">
+              <a href={`#${SECTION_IDS.orderCatering}`} className="link-line text-charcoal">Order direct, no service fees</a>
+              <span className="hidden sm:inline mx-2 text-charcoal/40" aria-hidden="true">&middot;</span>
+              {/* On a phone the two numbers get their own line under the order link */}
+              <span className="block sm:inline mt-3 sm:mt-0">
+                <a
+                  href="tel:+16507458811"
+                  onClick={() => trackPhoneClick("catering-hero")}
+                  className="py-2 whitespace-nowrap hover:text-gold-dark transition-colors"
+                >
+                  {LINKS.phone}
+                </a>
+                <span className="mx-3 text-charcoal/40" aria-hidden="true">&middot;</span>
+                <TextLink location="catering-hero" className="py-2 hover:text-gold-dark transition-colors" />
+              </span>
             </p>
             <p className="font-accent text-charcoal/70 text-base mt-5">
               Hosting at the restaurant instead?{" "}

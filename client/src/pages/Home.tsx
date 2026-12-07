@@ -57,7 +57,7 @@ export default function Home() {
     <PageLayout>
       {/* ========== HERO ========== */}
       <section
-        className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden"
+        className="relative h-screen min-h-[700px] md:min-h-[770px] flex items-center justify-center overflow-hidden"
         style={{ backgroundImage: `url(${IMAGES.exterior})`, backgroundSize: "cover", backgroundPosition: "center" }}
       >
         <div className="absolute inset-0">
@@ -112,6 +112,18 @@ export default function Home() {
               Order Catering <ShoppingBag size={13} />
             </Link>
           </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.15, duration: 0.8 }}
+            className="mt-8 font-accent text-white/75 text-base md:text-lg"
+          >
+            Hosting a group?{" "}
+            <Link href="/private-events" className="link-line text-white">Private events</Link>
+            <span className="mx-2 text-white/40" aria-hidden="true">&middot;</span>
+            <Link href="/holiday-parties" className="link-line text-white">Holiday parties</Link>
+          </motion.p>
 
           <motion.a
             href={LINKS.opentable}

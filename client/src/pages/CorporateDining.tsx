@@ -12,6 +12,7 @@ import { EVENT_INQUIRY_SENT, EVENT_INQUIRY_TOOL, replyToAgent } from "@/lib/agen
 import { trackContactSubmit, trackPhoneClick, trackEventMenusClick } from "@/lib/analytics";
 import EventQuoteCalculator from "@/components/EventQuoteCalculator";
 import { Link } from "wouter";
+import { useToday } from "@/hooks/useToday";
 import EventMenuRates from "@/components/event-menus/EventMenuRates";
 import { tierHref } from "@/data/eventMenus";
 import TextLink from "@/components/TextLink";
@@ -37,7 +38,7 @@ const OCCASIONS = [
   { title: "Candidate recruiting", desc: "Court your top hire over a long, unhurried tasting menu." },
   { title: "Visiting executives", desc: "Land at SFO, dine ten minutes later. No city traffic." },
   { title: "Team celebrations", desc: "Milestones, launches, and year-end dinners in the round." },
-  { title: "JPM Healthcare week", desc: "Conference-week dinners book early. Reserve by November." },
+  { title: "JPM Healthcare week", desc: "Conference-week dinners every January. They book early." },
 ];
 
 // Ways to dine — pricing presented with restraint, not as packages to "buy"
@@ -56,6 +57,7 @@ export default function CorporateDining() {
     eventDate: "", guestCount: "", eventType: "", message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const today = useToday();
   const [submitting, setSubmitting] = useState(false);
 
   const formRef = useRef<HTMLFormElement>(null);
@@ -351,7 +353,7 @@ export default function CorporateDining() {
                   </div>
                   <div>
                     <label htmlFor="corp-preferred-date" className="block font-body text-[11px] tracking-[0.2em] uppercase text-charcoal/60 mb-1">Preferred date</label>
-                    <input id="corp-preferred-date" type="date" name="eventDate" value={formData.eventDate} onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })} className={inputClass} />
+                    <input id="corp-preferred-date" type="date" min={today} name="eventDate" value={formData.eventDate} onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })} className={inputClass} />
                   </div>
                   <div>
                     <label htmlFor="corp-guests" className="block font-body text-[11px] tracking-[0.2em] uppercase text-charcoal/60 mb-1">Guests</label>

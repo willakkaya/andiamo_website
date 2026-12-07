@@ -37,7 +37,7 @@ const FAQ = [
   },
   {
     q: "Do you cater off-site?",
-    a: "Yes. For drop-off and delivered catering (office lunches, trays, family-style platters for 10 or 20), order online through ezCater. On-site hosted events are arranged directly with the events desk.",
+    a: "Yes. For drop-off and delivered catering (office lunches, trays, family-style platters for 10 or 20), order direct from our catering page, with no service fees, or through ezCater if you prefer to check out online. On-site hosted events are arranged directly with the events desk.",
   },
   {
     q: "How far in advance should I book?",
@@ -181,18 +181,16 @@ export default function PrivateEvents() {
               <p className="eyebrow mb-2">Not hosting here?</p>
               <h3 className="font-display text-2xl md:text-3xl text-charcoal mb-2">Catering, delivered</h3>
               <p className="font-accent text-charcoal/65 text-base leading-relaxed">
-                Office lunches and family-style trays for 10 or 20, brought to you. Order online
-                and pay through ezCater. No event planning required.
+                Office lunches and family-style trays for 10 or 20, brought to you. Order direct
+                with us: no service fees, and we reply within the hour during business hours.
               </p>
             </div>
-            <a
-              href={LINKS.ezcater}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/banquet-catering?tab=catering"
               className="inline-flex items-center justify-center gap-2 px-9 py-4 bg-charcoal text-white font-body text-[12px] tracking-[0.2em] uppercase font-semibold hover:bg-espresso transition-all duration-500 shrink-0"
             >
-              <ShoppingBag size={14} /> Order catering online
-            </a>
+              <ShoppingBag size={14} /> Order catering
+            </Link>
           </div>
         </div>
       </section>

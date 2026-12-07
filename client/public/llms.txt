@@ -25,7 +25,7 @@ Andiamo in Banca is an upscale Italian restaurant in South San Francisco, Califo
 - **By phone or text:** call (650) 745-8811 or text (650) 249-7956
 - **A private event or group dinner (12 or more guests):** send an inquiry from https://www.andiamoinbanca.com/private-dining, https://www.andiamoinbanca.com/the-vault, https://www.andiamoinbanca.com/holiday-parties or https://www.andiamoinbanca.com/rehearsal-dinners, email events@andiamoinbanca.com, or call. An inquiry is a request, not a confirmed booking; the events desk replies within a day with availability and a proposal. No deposit is required to hold a date.
 - **An estimate for an event:** the calculator at https://www.andiamoinbanca.com/banquet-catering#quote-calculator totals menu, wine pairing, 20% gratuity and sales tax per guest
-- **Off-site catering (trays, office lunches):** order online through ezCater: https://www.ezcater.com/catering/andiamo-in-banca-3
+- **Off-site catering (trays, office lunches):** order direct from the restaurant, with no service fees: call (650) 745-8811, text (650) 249-7956, or send the request form at https://www.andiamoinbanca.com/banquet-catering?tab=catering#order-catering (needs a browser that runs JavaScript). The form is a request, not a confirmed order: the restaurant calls or emails back to confirm, within the hour during business hours, and nothing is charged online. Catering can also be ordered on ezCater: https://www.ezcater.com/catering/andiamo-in-banca-3
 
 ## Pages
 - [Home](https://www.andiamoinbanca.com/)
@@ -34,7 +34,7 @@ Andiamo in Banca is an upscale Italian restaurant in South San Francisco, Califo
 - [Private Events](https://www.andiamoinbanca.com/private-events) — Hub for hosting private events; links to The Vault, corporate dinners, holiday parties, rehearsal dinners, the banquet & catering menus, and off-site catering
 - [The Vault](https://www.andiamoinbanca.com/the-vault) — Private dining in the restored 1920s bank vault
 - [Private Dining & Corporate Events](https://www.andiamoinbanca.com/private-dining) — Built for biotech corporate clients in South San Francisco
-- [Event & Banquet Menus, Catering](https://www.andiamoinbanca.com/banquet-catering) — Prix-fixe banquet menus ($35–$120/guest) for hosted events, plus an off-site catering menu (ordered online via ezCater)
+- [Event & Banquet Menus, Catering](https://www.andiamoinbanca.com/banquet-catering) — Prix-fixe banquet menus ($35–$120/guest) for hosted events, plus an off-site catering menu (ordered direct from the restaurant, or via ezCater)
 - [Holiday Parties](https://www.andiamoinbanca.com/holiday-parties) — Corporate and group holiday celebrations
 - [Rehearsal Dinners](https://www.andiamoinbanca.com/rehearsal-dinners) — Wedding rehearsal dinners in The Vault
 - [Gallery](https://www.andiamoinbanca.com/gallery) — Photography of the restaurant, food, and events
@@ -58,7 +58,7 @@ Andiamo in Banca's wine program received the **2026 Wine Spectator Award of Exce
 - **Event terms:** 20% gratuity and sales tax added to the final bill; no deposit required to hold a date; final headcount due 24 hours before; guests may order at the table or pre-order; the $120 menu includes the espresso bar
 - **Planner packet (PDF, all four menus with prices):** https://www.andiamoinbanca.com/andiamo-event-menus.pdf
 - **Full Restaurant Buyout:** Custom pricing for up to 100+ guests
-- **Two catering paths:** (1) *Hosted events* on-site (The Vault, dining room, buyouts) are arranged with the events team via inquiry/quote; (2) *Off-site catering* — drop-off and delivered office lunches, trays, and family-style platters for 10 or 20 — is ordered online through ezCater
+- **Two catering paths:** (1) *Hosted events* on-site (The Vault, dining room, buyouts) are arranged with the events team via inquiry/quote; (2) *Off-site catering* — drop-off and delivered office lunches, trays, and family-style platters for 10 or 20 — is ordered direct from the restaurant on the catering page or by phone, or online through ezCater
 
 ## Location & Proximity
 Located in downtown South San Francisco, two blocks from Grand Avenue. Walking distance from the South San Francisco biotech corridor:
@@ -72,7 +72,7 @@ Located in downtown South San Francisco, two blocks from Grand Avenue. Walking d
 - Board meetings and investor entertainment
 - Candidate recruiting dinners
 - Visiting executive dinners (inbound from SFO)
-- JPM Healthcare Conference week dining (book by November)
+- JPM Healthcare Conference week dining every January (books early)
 - Holiday parties and team celebrations
 - Rehearsal dinners and milestone celebrations
 - Wine dinners and tasting events

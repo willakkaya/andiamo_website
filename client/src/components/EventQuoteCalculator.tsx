@@ -29,6 +29,9 @@ export default function EventQuoteCalculator({
   onTierChange,
 }: { tier?: MenuTier; onTierChange?: (t: MenuTier) => void } = {}) {
   const [guestCount, setGuestCount] = useState(20);
+  // What is typed in the number box. Kept apart from guestCount so the box can be
+  // empty mid-edit: forcing it to 1 turned a typed "45" into "145".
+  const [guestText, setGuestText] = useState("20");
   // Controlled when a `tier` prop is passed, otherwise self-managed (as on /private-dining).
   const [internal, setInternal] = useState<MenuTier>("dinner65");
   const menuTier = tierProp ?? internal;
@@ -150,7 +153,7 @@ export default function EventQuoteCalculator({
                   max={100}
                   step={1}
                   value={guestCount}
-                  onChange={(e) => setGuestCount(Number(e.target.value))}
+                  onChange={(e) => { setGuestCount(Number(e.target.value)); setGuestText(e.target.value); }}
                   className="flex-1 accent-gold h-1"
                 />
                 <div className="flex items-center gap-1">
@@ -158,8 +161,15 @@ export default function EventQuoteCalculator({
                     aria-label="Guest count, exact number" type="number"
                     min={10}
                     max={200}
-                    value={guestCount}
-                    onChange={(e) => setGuestCount(Math.max(1, Number(e.target.value)))}
+                    inputMode="numeric"
+                    value={guestText}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setGuestText(raw);
+                      const n = Math.round(Number(raw));
+                      if (raw !== "" && Number.isFinite(n) && n >= 1) setGuestCount(Math.min(200, n));
+                    }}
+                    onBlur={() => setGuestText(String(guestCount))}
                     className="w-16 bg-transparent border border-cream/20 text-cream text-center py-1.5 font-display text-lg focus:border-gold/50 focus:outline-none"
                   />
                   <span className="text-cream/60 text-sm font-accent">guests</span>

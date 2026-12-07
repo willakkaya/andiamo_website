@@ -14,6 +14,7 @@ import { trackContactSubmit, trackEventMenusClick } from "@/lib/analytics";
 import EventMenuRates from "@/components/event-menus/EventMenuRates";
 import { tierHref } from "@/data/eventMenus";
 import TextLink from "@/components/TextLink";
+import { useToday } from "@/hooks/useToday";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -32,6 +33,7 @@ export default function TheVault() {
     eventDate: "", guestCount: "", eventType: "", message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const today = useToday();
   const [submitting, setSubmitting] = useState(false);
 
   const formRef = useRef<HTMLFormElement>(null);
@@ -58,7 +60,7 @@ export default function TheVault() {
   return (
     <PageLayout>
       {/* Hero — full bleed vault image */}
-      <section className="relative h-[70vh] min-h-[560px] flex items-end justify-center overflow-hidden">
+      <section className="relative h-[70vh] min-h-[560px] lg:min-h-[640px] flex items-end justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img src={IMAGES.vault} alt="The Vault private dining room" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
@@ -71,7 +73,15 @@ export default function TheVault() {
           <p className="font-accent italic text-cream/60 text-lg md:text-xl max-w-xl mx-auto leading-relaxed">
             A working bank vault until 2019. Now the only private dining room of its kind on the Peninsula.
           </p>
-          <p className="mt-7">
+          <p className="mt-8">
+            <a
+              href="#inquiry"
+              className="inline-flex items-center px-9 py-3.5 border border-cream/40 text-cream font-body text-[12px] tracking-[0.2em] uppercase hover:bg-cream hover:text-charcoal transition-all duration-500"
+            >
+              Ask about a date
+            </a>
+          </p>
+          <p className="mt-6">
             <Link
               href="/banquet-catering"
               onClick={() => trackEventMenusClick("vault-hero")}
@@ -220,6 +230,11 @@ export default function TheVault() {
               >
                 All four event menus &amp; pricing
               </Link>
+              <p className="mt-6">
+                <a href="#inquiry" className="link-line font-body text-[11px] tracking-[0.2em] uppercase text-cream/70 hover:text-cream">
+                  Ask about a date
+                </a>
+              </p>
             </div>
 
             {/* Custom Experience */}
@@ -297,6 +312,7 @@ export default function TheVault() {
                         id={`vault-${field.key}`}
                         type={field.type}
                         required={field.required}
+                        min={field.type === "date" ? today : field.type === "number" ? 1 : undefined}
                         name={field.key}
                         value={formData[field.key as keyof typeof formData]}
                         onChange={(e) => setFormData({ ...formData, [field.key]: e.target.value })}

@@ -5,7 +5,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { motion } from "framer-motion";
 import { ShoppingBag } from "lucide-react";
 import { Link } from "wouter";
-import { trackEventMenusClick } from "@/lib/analytics";
+import { trackEventMenusClick, trackEzCaterClick } from "@/lib/analytics";
 import JsonLd from "@/components/JsonLd";
 
 type MenuTab = "dinner" | "lunch" | "catering" | "wine" | "happyhour";
@@ -248,7 +248,7 @@ const HAPPY_HOUR: Record<string, Section> = {
   },
 };
 
-/* ── CATERING — family-style trays, delivered (order via ezCater) ── */
+/* ── CATERING — family-style trays, delivered (ordered direct on the catering page; ezCater is the second option) ── */
 const CATERING: Record<string, Section> = {
   salads: {
     title: "Salads",
@@ -478,7 +478,7 @@ export default function Menu() {
               {tab === "catering" && (
                 <div className="max-w-2xl mx-auto text-center -mt-4 mb-14">
                   <p className="font-accent text-charcoal/70 text-base md:text-lg leading-relaxed">
-                    Family-style trays for office lunches, meetings, and gatherings, delivered. Browse below, then order online through ezCater, or ask us about a custom spread.
+                    Family-style trays for office lunches, meetings, and gatherings, delivered. Browse below, then order direct from our catering page, or ask us about a custom spread.
                   </p>
                 </div>
               )}
@@ -573,7 +573,7 @@ export default function Menu() {
                 </div>
               )}
 
-              {/* Order CTA — tab-aware: takeout (Slice) for food, ezCater for catering */}
+              {/* Order CTA — tab-aware: takeout (Slice) for food, our own catering order form for catering */}
               {(tab === "dinner" || tab === "lunch") && (
                 <div className="mt-12 text-center">
                   <a
@@ -588,16 +588,24 @@ export default function Menu() {
               )}
               {tab === "catering" && (
                 <div className="mt-12 text-center">
-                  <a
-                    href={LINKS.ezcater}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/banquet-catering?tab=catering"
                     className="inline-flex items-center gap-2 px-12 py-4 bg-charcoal text-white font-body text-[12px] tracking-[0.2em] uppercase font-semibold hover:bg-espresso transition-all duration-500"
                   >
-                    Order Catering Online <ShoppingBag size={13} />
-                  </a>
+                    Order Catering <ShoppingBag size={13} />
+                  </Link>
                   <p className="font-accent text-charcoal/60 text-sm mt-5 tracking-wide">
-                    Delivered through ezCater. Hosting at the restaurant?{" "}
+                    Ordered direct with us, no service fees. Prefer to check out online?{" "}
+                    <a
+                      href={LINKS.ezcater}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEzCaterClick("menu-catering-tab")}
+                      className="text-gold hover:text-gold-light transition-colors"
+                    >
+                      Order on ezCater
+                    </a>
+                    . Hosting at the restaurant?{" "}
                     <Link href="/banquet-catering" className="text-gold hover:text-gold-light transition-colors">See event menus &amp; pricing</Link>.
                   </p>
                 </div>

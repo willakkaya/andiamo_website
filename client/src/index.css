@@ -446,3 +446,14 @@ html {
     display: none;
   }
 }
+
+/* Cormorant's default figures are old-style, where the digit 1 is drawn like a
+   small capital I ("745-88II", "IIam", "30I Linden"). Use lining figures
+   wherever Cormorant is set. In the base layer so a utility on the element
+   (tabular-nums and the like) still wins. */
+@layer base {
+  .font-accent,
+  .chapter {
+    font-variant-numeric: lining-nums;
+  }
+}

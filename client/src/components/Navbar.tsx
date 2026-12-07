@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useSearch } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IMAGES, LINKS } from "@/lib/images";
-import { trackReservationClick, trackEventMenusClick } from "@/lib/analytics";
+import { trackReservationClick, trackEventMenusClick, trackPhoneClick } from "@/lib/analytics";
+import TextLink from "@/components/TextLink";
 
 // desktop: false keeps a link out of the desktop bar; the mobile overlay shows all of them
 const NAV_LINKS: { label: string; href: string; desktop?: boolean }[] = [
@@ -70,6 +71,25 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
+  // The overlay covers the header, toggle included, so it needs its own ways out.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
+  // Keyboard and screen-reader focus follows the overlay: onto its close button
+  // when it opens, back to the toggle when it closes. Not on first render.
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (mobileOpen) closeRef.current?.focus();
+    else if (wasOpen.current) toggleRef.current?.focus();
+    wasOpen.current = mobileOpen;
+  }, [mobileOpen]);
+
   const showSolid = scrolled || !isHome;
 
   return (
@@ -115,7 +135,7 @@ export default function Navbar() {
           </div>
 
           {/* CTA + Mobile Toggle */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 md:gap-4">
             <a
               href={LINKS.opentable}
               target="_blank"
@@ -129,12 +149,37 @@ export default function Navbar() {
             >
               Reserve
             </a>
+            {/* Phones: the button above is hidden, so Reserve and Call sit in the bar as quiet links */}
+            <a
+              href={LINKS.opentable}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackReservationClick("navbar-phone")}
+              className={`md:hidden inline-flex items-center min-h-11 px-2 font-body text-[11px] tracking-[0.18em] uppercase font-semibold transition-colors duration-500 ${
+                showSolid ? "text-charcoal" : "text-white"
+              }`}
+            >
+              Reserve
+            </a>
+            <a
+              href="tel:+16507458811"
+              onClick={() => trackPhoneClick("navbar-phone")}
+              aria-label={`Call the restaurant at ${LINKS.phone}`}
+              className={`md:hidden inline-flex items-center justify-center w-11 h-11 transition-colors duration-500 ${
+                showSolid ? "text-charcoal" : "text-white"
+              }`}
+            >
+              <Phone size={18} />
+            </a>
             <button
+              ref={toggleRef}
               onClick={() => setMobileOpen(!mobileOpen)}
               className={`lg:hidden transition-colors p-2 ${
                 showSolid ? "text-charcoal hover:text-gold" : "text-white hover:text-gold-light"
               }`}
-              aria-label="Toggle menu"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
             >
               {mobileOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -150,9 +195,24 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
+            id="mobile-menu"
             className="fixed inset-0 z-[60] bg-espresso flex flex-col items-center justify-center overflow-y-auto print:hidden [@media(max-height:700px)]:justify-start [@media(max-height:700px)]:pt-24 [@media(max-height:700px)]:pb-10"
           >
-            <nav className="flex flex-col items-center gap-6">
+            {/* Close button, where the toggle sits in the header underneath */}
+            <div className="fixed top-0 inset-x-0 z-[61] pointer-events-none">
+              <div className="container flex items-center justify-end h-20 md:h-24">
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close menu"
+                  className="pointer-events-auto inline-flex items-center justify-center w-11 h-11 -mr-1.5 text-white/80 hover:text-white transition-colors"
+                >
+                  <X size={24} />
+                </button>
+              </div>
+            </div>
+            <nav className="flex flex-col items-center gap-6 shrink-0">
               {NAV_LINKS.map((link, i) => (
                 <motion.div
                   key={link.href}
@@ -190,6 +250,16 @@ export default function Navbar() {
                 >
                   Reserve a Table
                 </a>
+                <p className="mt-8 flex flex-col items-center gap-4 font-accent text-lg text-white/75">
+                  <a
+                    href="tel:+16507458811"
+                    onClick={() => trackPhoneClick("navbar-mobile")}
+                    className="lining-nums whitespace-nowrap hover:text-white transition-colors"
+                  >
+                    Call {LINKS.phone}
+                  </a>
+                  <TextLink location="navbar-mobile" className="hover:text-white transition-colors" />
+                </p>
               </motion.div>
             </nav>
           </motion.div>
