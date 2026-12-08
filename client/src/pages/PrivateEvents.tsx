@@ -2,12 +2,14 @@ import PageLayout from "@/components/PageLayout";
 import JsonLd from "@/components/JsonLd";
 import { IMAGES, LINKS } from "@/lib/images";
 import { motion } from "framer-motion";
-import { ArrowRight, ShoppingBag } from "lucide-react";
+import { ArrowDown, ArrowRight, ShoppingBag } from "lucide-react";
+import { useState } from "react";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { trackPhoneClick, trackEventMenusClick } from "@/lib/analytics";
 import EventMenuRates from "@/components/event-menus/EventMenuRates";
 import TextLink from "@/components/TextLink";
+import InquirySlip from "@/components/event-menus/InquirySlip";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
@@ -45,12 +47,13 @@ const FAQ = [
   },
   {
     q: "How do I book?",
-    a: "Send an inquiry from any event page or call (650) 745-8811. Our events team replies within a day with availability and a proposal.",
+    a: "Send the inquiry slip on this page or call (650) 745-8811. The events desk replies within a day with availability and a written proposal.",
   },
 ];
 
 export default function PrivateEvents() {
   usePageMeta("/private-events");
+  const [room, setRoom] = useState("");
 
 
   return (
@@ -68,7 +71,7 @@ export default function PrivateEvents() {
         }}
       />
       {/* ========== HERO ========== */}
-      <section className="relative h-[70vh] min-h-[520px] flex items-end justify-center overflow-hidden">
+      <section className="relative h-[70vh] min-h-[620px] flex items-end justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img src={IMAGES.diningRoom} alt="The main dining room at Andiamo in Banca, set for a private event" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/30" />
@@ -81,13 +84,21 @@ export default function PrivateEvents() {
           <p className="font-accent italic text-cream/70 text-lg md:text-xl max-w-xl mx-auto mt-6 leading-relaxed">
             A private bank vault, a grand dining room, an award-winning cellar, and an owner who coordinates every event personally.
           </p>
-          <a
-            href="#paths"
-            onClick={(e) => { e.preventDefault(); document.getElementById("paths")?.scrollIntoView({ behavior: "smooth" }); }}
-            className="inline-flex items-center gap-3 mt-9 px-10 py-4 border border-cream/35 text-cream font-body text-[12px] tracking-[0.2em] uppercase hover:bg-cream hover:text-charcoal transition-all duration-500"
-          >
-            Find your event <ArrowRight size={14} />
-          </a>
+          <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="#inquiry"
+              className="inline-flex items-center px-10 py-4 bg-cream text-charcoal font-body text-[12px] tracking-[0.2em] uppercase font-semibold hover:bg-white transition-all duration-500"
+            >
+              Send an inquiry
+            </a>
+            <a
+              href="#paths"
+              onClick={(e) => { e.preventDefault(); document.getElementById("paths")?.scrollIntoView({ behavior: "smooth" }); }}
+              className="inline-flex items-center gap-3 px-10 py-4 border border-cream/35 text-cream font-body text-[12px] tracking-[0.2em] uppercase hover:bg-cream hover:text-charcoal transition-all duration-500"
+            >
+              Find your event <ArrowRight size={14} />
+            </a>
+          </div>
           <p className="mt-6">
             <Link
               href="/banquet-catering"
@@ -112,6 +123,15 @@ export default function PrivateEvents() {
               <p className="font-accent text-charcoal/75 text-lg leading-[1.8] mt-5 max-w-md">
                 Hosted events are prix-fixe. Four menus, priced per guest. Each guest chooses
                 their own main course.
+              </p>
+              <p className="mt-7 font-body text-[11px] font-medium uppercase tracking-[0.2em] text-charcoal/60">Events desk</p>
+              <p className="font-accent text-charcoal text-lg mt-1">
+                <a href="tel:+16507458811" onClick={() => trackPhoneClick("hub-strip")} className="link-line text-charcoal whitespace-nowrap">
+                  {LINKS.phone}
+                </a>
+                {/* Between 1024 and 1279 the column is too narrow for both numbers on one line */}
+                <span className="mx-3 text-charcoal/40 lg:max-xl:hidden" aria-hidden="true">&middot;</span>
+                <TextLink location="hub-strip" className="link-line text-charcoal lg:max-xl:block lg:max-xl:mt-1 lg:max-xl:w-fit" />
               </p>
             </div>
             <div className="lg:col-span-8">
@@ -169,6 +189,59 @@ export default function PrivateEvents() {
                 </Link>
               </motion.div>
             ))}
+            {/* Everything the four pages above do not cover: straight to the slip */}
+            <div className="md:col-span-2">
+              <a href="#inquiry" className="group block bg-cream hover:bg-background transition-colors duration-500 p-9 h-full">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="font-display text-2xl md:text-3xl text-charcoal mb-2 group-hover:text-gold transition-colors duration-500">Any other occasion</h3>
+                    <p className="font-accent text-charcoal/65 text-base leading-relaxed max-w-2xl">
+                      Birthdays, anniversaries, celebrations of life, and family gatherings, from a dozen guests to a hundred.
+                      We will suggest the room.
+                    </p>
+                  </div>
+                  <ArrowDown size={18} className="text-charcoal/60 group-hover:text-gold group-hover:translate-y-1 transition-all duration-500 shrink-0 mt-2" />
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========== THE SLIP — the hub's own inquiry, for any occasion ========== */}
+      <section id="inquiry" aria-labelledby="hub-slip-heading" className="section-cream border-t border-charcoal/10 py-20 md:py-24 scroll-mt-0">
+        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-14 gap-y-10">
+          <div className="lg:col-span-4">
+            <p className="font-body text-[11px] font-medium uppercase tracking-[0.2em] text-gold-dark">Inquiry slip</p>
+            <h2 id="hub-slip-heading" className="font-display text-3xl md:text-[2.6rem] text-charcoal leading-[1.08] mt-4">
+              Send the date and the headcount.
+            </h2>
+            <p className="font-accent text-charcoal/75 text-lg leading-relaxed mt-5 max-w-sm">
+              Not sure which room or menu fits? Leave those blank. You get availability and a written
+              proposal back from the owner, who coordinates every private event personally.
+            </p>
+            <p className="font-display lining-nums text-2xl md:text-3xl text-charcoal mt-7">
+              <a href="tel:+16507458811" onClick={() => trackPhoneClick("private-events-slip")} className="link-line">
+                {LINKS.phone}
+              </a>
+            </p>
+            <p className="font-accent text-lg mt-1">
+              <TextLink location="private-events-slip" className="link-line text-charcoal" />
+            </p>
+            <p className="font-accent text-lg mt-1">
+              <a href={`mailto:${LINKS.email}`} className="link-line text-charcoal">{LINKS.email}</a>
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <InquirySlip
+              source="private-events"
+              subject="Private Event Inquiry"
+              slipNo="301"
+              room={room}
+              onRoomChange={setRoom}
+              companyLabel="Company or occasion"
+              withLunch
+            />
           </div>
         </div>
       </section>
@@ -230,6 +303,7 @@ export default function PrivateEvents() {
             or <TextLink location="private-events" className="link-line text-cream" label="text" />
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
+            <a href="#inquiry" className="link-line font-body text-[12px] tracking-[0.2em] uppercase text-gold-light">Send an inquiry</a>
             <Link href="/the-vault" className="link-line font-body text-[12px] tracking-[0.2em] uppercase text-gold-light">Tour The Vault</Link>
             <Link href="/banquet-catering" className="link-line font-body text-[12px] tracking-[0.2em] uppercase text-gold-light">Event menus &amp; pricing</Link>
             <Link href="/contact" className="link-line font-body text-[12px] tracking-[0.2em] uppercase text-gold-light">Contact us</Link>
