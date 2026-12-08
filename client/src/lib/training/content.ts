@@ -1842,7 +1842,7 @@ export const MODULES: TrainingModule[] = [
     order: 8,
     phase: 3,
     section: "What We Sell",
-    title: "Wines by the Glass \u2014 Summer 2026",
+    title: "Wines by the Glass \u2014 Winter 2026",
     quizDraw: 12,
     summary:
       "Andiamo\u2019s ten by-the-glass pours plus the bubbles \u2014 every wine\u2019s formula, the one-question method, the table scripts, and the five moments that sell.",
@@ -1861,6 +1861,17 @@ export const MODULES: TrainingModule[] = [
           "Then taste: the wine of the day at pre-shift locks it in. Tasting one wine you\u2019ve already read about beats reading ten.",
           "Learn YOUR anchors first: the House White, the House Red, and the three you pour most. Own five, then grow.",
           "Different brains, different doors: readers \u2014 study the formulas; talkers \u2014 role-play the scripts; doers \u2014 taste and pour. Use yours.",
+        ],
+      },
+      {
+        heading: "What\u2019s New \u2014 December 2026",
+        intro:
+          "Three pours changed on 7 December. Same prices, and the new names are on the Toast buttons now.",
+        points: [
+          "Surrau \u2018Limizzani\u2019 Vermentino replaces La Cala (13 / 45). Still Sardinian Vermentino, still the seafood wine \u2014 now from Gallura, the island\u2019s only DOCG.",
+          "Oberon Cabernet Sauvignon replaces Wild Horse (17 / 58). Still Paso Robles, still the steak red \u2014 dark fruit with silky tannins.",
+          "Clos Henri Sauvignon Blanc replaces Emmolo (14 / 45).",
+          "A guest asks for the old wine? Name the new one, say what\u2019s the same, say the price: \u201cWe\u2019ve moved to the Surrau \u2014 same coastal Vermentino, thirteen.\u201d",
         ],
       },
       {
@@ -1895,12 +1906,12 @@ export const MODULES: TrainingModule[] = [
         points: [
           "DRY = not sweet. Almost everything we pour is dry. When a guest asks for \u2018dry,\u2019 they usually mean crisp \u2014 ask \u2018crisp and bright, or rich and rounded?\u2019",
           "BODY = weight in your mouth: skim milk (light) \u2192 whole milk (medium) \u2192 cream (full).",
-          "TANNIN = the tea-bag grip in reds, that drying feel on your gums. Softens with food; firm in the Cabernet, gentle in the Pinot.",
+          "TANNIN = the tea-bag grip in reds, that drying feel on your gums. Softens with food; most in the Cabernet, gentle in the Pinot.",
           "ACIDITY = mouth-watering brightness. High-acid wines like Chianti love food \u2014 that\u2019s why Chianti and red sauce are magic.",
           "OAK = vanilla, toast, and butter from barrel aging. The Tyler has a touch; the De Forville has none.",
           "MINERALITY = stone, chalk, or saline instead of fruit \u2014 the word for the Vermentino and the Sauvignon Blanc.",
           "VINTAGE = the year the grapes were picked. N.V. = a blend of years, normal for Prosecco and most sparkling.",
-          "Say them with confidence \u2014 a clean pronunciation sells the wine: NERO D\u2019AVOLA (NEH-ro DAH-vo-lah), VERMENTINO (ver-men-TEE-no), NEBBIOLO (neh-bee-OH-lo).",
+          "Say them with confidence \u2014 a clean pronunciation sells the wine: NERO D\u2019AVOLA (NEH-ro DAH-vo-lah), VERMENTINO (ver-men-TEE-no), GALLURA (gah-LOO-rah), NEBBIOLO (neh-bee-OH-lo).",
         ],
       },
       {
@@ -1914,7 +1925,7 @@ export const MODULES: TrainingModule[] = [
           "De Forville Chardonnay (12 / 40): Chardonnay \u00b7 Piedmont \u00b7 bright, mineral \u00b7 zero oak. \u201cChardonnay without the butter.\u201d FOR crisp-white drinkers and the \u2018I don\u2019t like Chardonnay\u2019 guest.",
           "Tyler Chardonnay (18 / 58): Chardonnay \u00b7 Santa Barbara \u00b7 orchard fruit, a touch of cream \u00b7 richer, rounded. \u201cThe step-up Chardonnay \u2014 Santa Barbara elegance, fuller and rounder.\u201d FOR the guest who wants a real, generous white.",
           "Clos Henri Sauvignon Blanc (14 / 45): Sauvignon Blanc \u00b7 Marlborough, New Zealand \u00b7 citrus & zest \u00b7 crisp. \u201cA Sancerre family \u2014 from France \u2014 making Sauvignon in New Zealand.\u201d FOR the Sauvignon-by-default guest.",
-          "La Cala Vermentino (13 / 45): Vermentino \u00b7 Sardinia \u00b7 saline, coastal \u00b7 fresh. \u201cThe seafood wine \u2014 it tastes like the coast.\u201d FOR the branzino, the crudo, anything from the sea.",
+          "Surrau \u2018Limizzani\u2019 Vermentino (13 / 45): Vermentino \u00b7 Gallura, Sardinia \u00b7 saline, coastal \u00b7 fresh, no oak. \u201cThe seafood wine \u2014 granite soil and sea wind, it tastes like the coast.\u201d FOR the branzino, the crudo, anything from the sea.",
         ],
       },
       {
@@ -1924,7 +1935,7 @@ export const MODULES: TrainingModule[] = [
           "Routestock Pinot Noir (16 / 55): Pinot Noir \u00b7 Sonoma Coast \u00b7 red berries \u00b7 silky, lighter. \u201cSilky and elegant \u2014 the red that loves salmon and chicken.\u201d FOR the easy-red guest and whites crossing over.",
           "Villa Sant\u2019Anna Chianti (13 / 45): Sangiovese \u00b7 Tuscany \u00b7 cherry & leather \u00b7 bright, food-first. \u201cThe classic with anything red-sauce.\u201d FOR the traditional Italian order.",
           "Tintero Nebbiolo (15 / 50): Nebbiolo \u00b7 Piedmont \u00b7 red fruit & rose \u00b7 elegant, floral. \u201cA baby Barolo \u2014 the noble grape at a friendly price.\u201d FOR the curious drinker; the step up from Chianti.",
-          "Wild Horse Cabernet (17 / 58): Cabernet Sauvignon \u00b7 Paso Robles \u00b7 dark fruit \u00b7 bold, firm. \u201cThe big one \u2014 dark fruit and backbone, built for the steak.\u201d FOR the bold-red guest and the griglia.",
+          "Oberon Cabernet (17 / 58): Cabernet Sauvignon \u00b7 Paso Robles \u00b7 blackberry, black cherry, a hint of mocha \u00b7 bold, plush. \u201cThe big one \u2014 dark fruit and a smooth finish, built for the steak.\u201d FOR the bold-red guest and the griglia.",
           "The Italian ladder \u2014 walk a curious guest up one friendly rung at a time: Nero d\u2019Avola \u2192 Chianti \u2192 Tintero Nebbiolo.",
         ],
       },
@@ -1934,9 +1945,9 @@ export const MODULES: TrainingModule[] = [
           "Learn this pattern once and every category works the same way. The question does the selling \u2014 you sound like an expert by asking, not lecturing.",
         points: [
           "\u2018I\u2019ll just have a Chardonnay.\u2019 \u2192 \u2018Love it \u2014 crisp and bright, or rich and rounded?\u2019 Crisp \u2192 De Forville, no oak, twelve. Rich \u2192 Tyler, fuller and rounder, eighteen. Every answer has a pour waiting.",
-          "Pinot Grigio: \u2018the classic, or something coastal?\u2019 \u2192 Donini (classic, twelve) / La Cala Vermentino (saline, the seafood wine, thirteen).",
+          "Pinot Grigio: \u2018the classic, or something coastal?\u2019 \u2192 Donini (classic, twelve) / Surrau Vermentino (saline, the seafood wine, thirteen).",
           "Sauvignon Blanc \u2192 Clos Henri: \u2018citrusy and zesty \u2014 a Sancerre family making it in New Zealand.\u2019 Fourteen. One sentence, done.",
-          "Reds: \u2018smooth and easy, or big and bold?\u2019 \u2192 smooth: House Nero d\u2019Avola (twelve) or Routestock Pinot (sixteen); bold: Wild Horse Cabernet (seventeen).",
+          "Reds: \u2018smooth and easy, or big and bold?\u2019 \u2192 smooth: House Nero d\u2019Avola (twelve) or Routestock Pinot (sixteen); bold: Oberon Cabernet (seventeen).",
           "Italian mood: \u2018for the pasta, or something to explore?\u2019 \u2192 Chianti with red sauce (thirteen) / Tintero Nebbiolo, the baby Barolo (fifteen).",
           "Bubbles: \u2018a glass to start?\u2019 \u2192 Lamberti Prosecco (twelve); pink and celebrating \u2192 Sommariva Ros\u00e9 (fifteen).",
           "Why it works: the question does the selling; every answer has a pour ready; the price comes last, plainly, no apology.",
@@ -1948,7 +1959,7 @@ export const MODULES: TrainingModule[] = [
           "The most common order isn\u2019t a question \u2014 it\u2019s a grape. The move is always the same: name the pour, one descriptor, the price, and where it shines. Two options at most, never the whole list.",
         points: [
           "\u201cI\u2019ll have a Pinot Noir.\u201d \u2192 \u201cThe Routestock from the Sonoma Coast \u2014 silky and elegant, sixteen. Beautiful with the salmon or the chicken if that\u2019s where you\u2019re headed.\u201d",
-          "\u201cA glass of Cabernet.\u201d \u2192 \u201cThe Wild Horse from Paso Robles \u2014 bold, dark fruit, seventeen. It\u2019s the one for the steak.\u201d",
+          "\u201cA glass of Cabernet.\u201d \u2192 \u201cThe Oberon from Paso Robles \u2014 bold, dark fruit, smooth finish, seventeen. It\u2019s the one for the steak.\u201d",
           "\u201cChardonnay.\u201d \u2192 \u201cCrisp or rich? The De Forville is bright with no oak, twelve \u2014 the Tyler is fuller and rounder, from Santa Barbara, eighteen.\u201d",
           "\u201cSomething Italian and white, easy.\u201d \u2192 \u201cThe Donini Pinot Grigio, crisp and clean, twelve \u2014 or if you love the sea, the Sardinian Vermentino at thirteen.\u201d",
           "\u201cA red for my pasta.\u201d \u2192 \u201cThe Chianti \u2014 made for red sauce, thirteen \u2014 or the Nebbiolo, a baby Barolo, a little more serious, fifteen.\u201d",
@@ -1976,7 +1987,7 @@ export const MODULES: TrainingModule[] = [
         question: "A guest ordering the branzino wants a white. The strongest pairing logic:",
         options: [
           "Clos Henri Sauvignon Blanc \u2014 crisp cuts through fish",
-          "La Cala Vermentino \u2014 saline and coastal, the wine practically made for seafood",
+          "Surrau Vermentino \u2014 saline and coastal, the wine practically made for seafood",
           "Donini Pinot Grigio \u2014 light enough to stay out of the way",
           "Tyler Chardonnay \u2014 richness matches a whole fish",
         ],
@@ -2003,7 +2014,7 @@ export const MODULES: TrainingModule[] = [
         options: [
           "Villa Sant\u2019Anna Chianti \u2014 acidity loves rich fish",
           "House Nero d\u2019Avola \u2014 smooth enough for anything",
-          "Wild Horse Cabernet \u2014 our biggest red",
+          "Oberon Cabernet \u2014 our biggest red",
           "Routestock Pinot Noir \u2014 silky and lighter, made for salmon",
         ],
         answer: 3,
@@ -2040,7 +2051,7 @@ export const MODULES: TrainingModule[] = [
         id: "wine-6",
         question: "\u2018Just something easy and light, Italian white.\u2019 Pour:",
         options: [
-          "La Cala Vermentino \u2014 light and Italian",
+          "Surrau Vermentino \u2014 light and Italian",
           "Tyler Chardonnay \u2014 a rounder white",
           "Donini Pinot Grigio \u2014 the easy, crisp classic they\u2019re describing",
           "Clos Henri \u2014 light and zesty",
@@ -2056,7 +2067,7 @@ export const MODULES: TrainingModule[] = [
           "Tintero Nebbiolo \u2014 the most serious red we pour",
           "House Nero d\u2019Avola \u2014 dark Sicilian fruit",
           "Villa Sant\u2019Anna Chianti \u2014 the classic",
-          "Wild Horse Cabernet \u2014 dark fruit and firm tannin",
+          "Oberon Cabernet \u2014 dark fruit and full body",
         ],
         answer: 3,
         explanation:
@@ -2069,7 +2080,7 @@ export const MODULES: TrainingModule[] = [
           "Villa Sant\u2019Anna Chianti \u2014 acidity built for tomato",
           "House Nero d\u2019Avola \u2014 the house red with the house pasta",
           "Routestock Pinot Noir \u2014 won\u2019t overpower",
-          "Wild Horse Cabernet \u2014 stands up to the sauce",
+          "Oberon Cabernet \u2014 stands up to the sauce",
         ],
         answer: 0,
         explanation:
@@ -2159,7 +2170,7 @@ export const MODULES: TrainingModule[] = [
         options: [
           "Routestock Pinot Noir \u2014 silky and elegant",
           "Tintero Nebbiolo \u2014 floral and refined",
-          "Wild Horse Cabernet \u2014 bold, dark fruit and backbone, built for the steak",
+          "Oberon Cabernet \u2014 bold, dark fruit and structure, built for the steak",
           "House Nero d\u2019Avola \u2014 smooth and easy",
         ],
         answer: 2,
@@ -2178,6 +2189,32 @@ export const MODULES: TrainingModule[] = [
         answer: 1,
         explanation:
           "Every pour is a generous 6 oz. It\u2019s a real edge \u2014 name it when it helps, the way we do on the reserve pours at Figaro.",
+      },
+      {
+        id: "wine-17",
+        question: "A regular asks for \u2018the La Cala Vermentino I had last time.\u2019 You say:",
+        options: [
+          "\u201cWe\u2019re out of that one \u2014 can I get you the Pinot Grigio?\u201d",
+          "\u201cWe\u2019ve moved to the Surrau \u2014 same coastal Vermentino from Sardinia, thirteen.\u201d",
+          "Bring the Clos Henri \u2014 it\u2019s the closest crisp white",
+          "Ring the La Cala anyway and pour whatever Vermentino is open",
+        ],
+        answer: 1,
+        explanation:
+          "Name the new wine, say what stayed the same, say the price. A swap sounds like an upgrade when you own it \u2014 and never ring a wine we don\u2019t pour.",
+      },
+      {
+        id: "wine-18",
+        question: "What\u2019s the one-line story on the Surrau \u2018Limizzani\u2019 Vermentino?",
+        options: [
+          "Barrel-aged Vermentino from the Tuscan coast",
+          "A sparkling white from northern Sardinia",
+          "Vermentino di Gallura \u2014 Sardinia\u2019s only DOCG \u2014 granite soil and sea wind, no oak: it tastes like the coast",
+          "A late-harvest Vermentino, a touch sweet for spicy food",
+        ],
+        answer: 2,
+        explanation:
+          "Gallura is the northern tip of Sardinia and the island\u2019s only DOCG. Stainless steel, no oak \u2014 the salinity is the story.",
       },
     ],
   },
